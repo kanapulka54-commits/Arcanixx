@@ -13,6 +13,9 @@ jobs:
         with:
           gradle-version: 8.8
       - run: gradle build
+        env:
+          # Увеличиваем количество попыток, если сервер занят
+          GRADLE_OPTS: "-Dorg.gradle.internal.repository.max.tentatives=10 -Dorg.gradle.internal.repository.initial.backoff=2000"
       - uses: actions/upload-artifact@v4
         with:
           name: arkanixx
